@@ -56,15 +56,15 @@ flowchart TD
 
 ## 从源码启动
 
-在 macOS 上准备 Git 和 Python 3.9 或更高版本，然后运行以下命令。递归克隆会一并取得需求访谈用到的上游模板。
+在 macOS 上准备 Git 和 Python 3.9 或更高版本，然后运行以下命令。
 
 ```sh
-git clone --recurse-submodules https://github.com/Ethan101-Liu/product-creation-workbench.git
+git clone https://github.com/Ethan101-Liu/product-creation-workbench.git
 cd product-creation-workbench
 python3 prototype/server.py --open
 ```
 
-浏览器会打开 `http://127.0.0.1:8876`。已经普通克隆的仓库可运行 `git submodule update --init --recursive` 补齐依赖。macOS 也可双击仓库中的「启动工作台.command」。
+浏览器会打开 `http://127.0.0.1:8876`。以后也可以双击仓库中的「启动工作台.command」打开工作台。
 
 `prototype/` 包含界面、本机服务、模型连接与任务执行器。当前开发执行器支持 Python 标准库、SQLite 和 unittest，并使用 macOS 沙箱在临时副本上运行测试。界面走查、安装验证和交付记录可在项目中填写并确认。
 
@@ -74,6 +74,6 @@ python3 prototype/server.py --open
 python3 desktop/macOS/build.py /path/to/standalone-cpython-3.12
 ```
 
-## 开源许可与致谢
+## 开源许可
 
-工作台自身代码采用 [MIT License](LICENSE)。需求访谈使用 [Agent Workshop](https://github.com/hubooooooo/agent-workshop) 的提示词，分阶段推进和人工验收流程参考了 [Idea to Launch Kit](https://github.com/hubooooooo/idea-to-launch-kit)。两个上游项目分别保留原作者和许可，仓库通过 Git 子模块固定所用版本。
+产品创建工作台采用 [MIT License](LICENSE)。

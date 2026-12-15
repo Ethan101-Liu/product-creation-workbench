@@ -9,7 +9,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 NAME = "产品创建工作台"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 parser = argparse.ArgumentParser()
 parser.add_argument("runtime", type=Path, help="relocatable arm64 CPython 3.12 root")
 parser.add_argument("--output", type=Path, default=ROOT / "工作台发布")
@@ -43,18 +43,11 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     index.write_text(index.read_text().replace('<script src="project.js">', '<script src="storage.js"></script><script src="project.js">'))
     shutil.copy2(HERE / "storage.js", prototype)
     shutil.copy2(HERE / "service.py", res)
-    prompts = Path("upstream/agent-workshop/blueprint/knowledge/prompts")
-    (res / prompts).mkdir(parents=True)
-    for template in ("chat_intake_ask.md", "chat_intake_summarize.md"):
-        shutil.copy2(ROOT / prompts / template, res / prompts)
-    for project in ("agent-workshop", "idea-to-launch-kit"):
-        folder = res / "upstream" / project
-        folder.mkdir(exist_ok=True)
-        shutil.copy2(ROOT / "upstream" / project / "LICENSE", folder)
+    shutil.copy2(ROOT / "LICENSE", res)
 
     info = dict(CFBundleIdentifier="local.workbench.ProductWorkbench", CFBundleName=NAME,
                 CFBundleDisplayName=NAME, NSPrincipalClass="NSApplication", CFBundlePackageType="APPL",
-                CFBundleExecutable="ProductWorkbench", CFBundleVersion="3", CFBundleShortVersionString=VERSION,
+                CFBundleExecutable="ProductWorkbench", CFBundleVersion="4", CFBundleShortVersionString=VERSION,
                 CFBundleIconFile="Workbench.icns", CFBundleDevelopmentRegion="zh_CN",
                 LSMinimumSystemVersion="14.0", NSHighResolutionCapable=True)
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
